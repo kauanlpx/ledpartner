@@ -1,28 +1,60 @@
-```html
 {% extends "base.html" %}
 
 {% block titulo %}
-Eventos
+Eventos | LedPartner
 {% endblock %}
-
 
 {% block conteudo %}
 
 <style>
 
-    /* =========================================
+    /* =========================================================
+       PÁGINA
+    ========================================================= */
+
+    .events-page {
+        padding-bottom: 30px;
+    }
+
+
+    /* =========================================================
        CABEÇALHO
-    ========================================= */
+    ========================================================= */
 
     .events-page-header {
 
         display: flex;
-
         justify-content: space-between;
-
         align-items: center;
 
-        margin-bottom: 25px;
+        margin-bottom: 28px;
+        gap: 20px;
+
+    }
+
+
+    .events-title-area {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+
+    .events-title-icon {
+
+        width: 50px;
+        height: 50px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 13px;
+
+        background: #fff3cd;
+        color: #b58105;
+
+        font-size: 23px;
 
     }
 
@@ -30,13 +62,11 @@ Eventos
     .events-page-title {
 
         font-size: 27px;
-
-        font-weight: 700;
+        font-weight: 750;
 
         color: #111827;
 
         margin: 0;
-
     }
 
 
@@ -46,7 +76,7 @@ Eventos
 
         font-size: 13px;
 
-        margin-top: 5px;
+        margin-top: 4px;
 
     }
 
@@ -54,60 +84,58 @@ Eventos
     .new-event-btn {
 
         display: inline-flex;
-
         align-items: center;
+        justify-content: center;
 
         gap: 8px;
 
-        padding:
-            10px 16px;
+        padding: 11px 18px;
 
-        border-radius: 9px;
+        border-radius: 10px;
 
-        font-weight: 600;
+        font-weight: 650;
+
+        box-shadow: 0 4px 12px rgba(13, 110, 253, .15);
 
     }
 
 
-    /* =========================================
+    /* =========================================================
        CARD PRINCIPAL
-    ========================================= */
+    ========================================================= */
 
     .events-container {
 
-        background: white;
+        background: #ffffff;
 
-        border:
-            1px solid #e5e7eb;
+        border: 1px solid #e5e7eb;
 
-        border-radius: 16px;
+        border-radius: 17px;
 
         overflow: hidden;
 
         box-shadow:
-            0 4px 18px
-            rgba(15,23,42,.05);
+            0 8px 30px rgba(15, 23, 42, .06);
 
     }
 
 
-    /* =========================================
-       BARRA SUPERIOR
-    ========================================= */
+    /* =========================================================
+       TOOLBAR
+    ========================================================= */
 
     .events-toolbar {
 
         display: flex;
 
         justify-content: space-between;
-
         align-items: center;
 
-        padding:
-            18px 22px;
+        padding: 18px 22px;
 
-        border-bottom:
-            1px solid #e5e7eb;
+        border-bottom: 1px solid #e5e7eb;
+
+        background: #ffffff;
 
     }
 
@@ -118,76 +146,50 @@ Eventos
 
         align-items: center;
 
-        gap: 9px;
+        gap: 10px;
 
         color: #374151;
 
         font-size: 13px;
 
-        font-weight: 600;
+        font-weight: 650;
 
     }
 
 
     .events-count-icon {
 
-        width: 34px;
-
-        height: 34px;
+        width: 36px;
+        height: 36px;
 
         display: flex;
-
         align-items: center;
-
         justify-content: center;
 
-        border-radius: 9px;
+        border-radius: 10px;
 
-        background: #fff7d6;
+        background: #fff8df;
 
         color: #a16207;
 
     }
 
 
-    .calendar-status {
-
-        display: inline-flex;
-
-        align-items: center;
-
-        gap: 6px;
-
-        color: #15803d;
-
-        background: #dcfce7;
-
-        padding:
-            6px 10px;
-
-        border-radius: 7px;
-
-        font-size: 11px;
-
-        font-weight: 600;
-
+    .events-count-number {
+        color: #111827;
+        font-weight: 750;
     }
 
 
-    .calendar-status i {
-
-        font-size: 13px;
-
-    }
-
-
-    /* =========================================
+    /* =========================================================
        TABELA
-    ========================================= */
+    ========================================================= */
 
     .events-table {
 
         margin: 0;
+
+        min-width: 1000px;
 
     }
 
@@ -196,21 +198,19 @@ Eventos
 
         background: #fafafa;
 
-        border-bottom:
-            1px solid #e5e7eb;
+        border-bottom: 1px solid #e5e7eb;
 
         color: #6b7280;
 
-        font-size: 11px;
+        font-size: 10px;
 
-        font-weight: 700;
+        font-weight: 750;
 
         text-transform: uppercase;
 
-        letter-spacing: .5px;
+        letter-spacing: .65px;
 
-        padding:
-            14px 16px;
+        padding: 14px 16px;
 
         white-space: nowrap;
 
@@ -219,13 +219,11 @@ Eventos
 
     .events-table tbody td {
 
-        padding:
-            15px 16px;
+        padding: 16px;
 
         vertical-align: middle;
 
-        border-bottom:
-            1px solid #f0f0f0;
+        border-bottom: 1px solid #f1f1f1;
 
         font-size: 13px;
 
@@ -235,30 +233,29 @@ Eventos
 
 
     .events-table tbody tr:last-child td {
-
         border-bottom: none;
-
     }
 
 
     .events-table tbody tr {
 
         transition:
-            background .15s ease;
+            background .15s ease,
+            box-shadow .15s ease;
 
     }
 
 
     .events-table tbody tr:hover {
 
-        background: #fafafa;
+        background: #fcfcfc;
 
     }
 
 
-    /* =========================================
+    /* =========================================================
        CLIENTE
-    ========================================= */
+    ========================================================= */
 
     .client-cell {
 
@@ -266,90 +263,104 @@ Eventos
 
         align-items: center;
 
-        gap: 10px;
+        gap: 11px;
 
-        min-width: 160px;
+        min-width: 170px;
 
     }
 
 
     .client-avatar {
 
-        width: 35px;
-
-        height: 35px;
+        width: 38px;
+        height: 38px;
 
         flex-shrink: 0;
 
-        border-radius: 9px;
-
-        background: #f3f4f6;
-
-        color: #4b5563;
-
         display: flex;
-
         align-items: center;
-
         justify-content: center;
 
-        font-weight: 700;
+        border-radius: 10px;
+
+        background: #f1f3f5;
+
+        color: #495057;
+
+        font-weight: 750;
 
         font-size: 13px;
 
     }
 
 
-    .client-name {
-
-        font-weight: 600;
-
-        color: #111827;
-
+    .client-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
     }
 
 
-    /* =========================================
-       PERSONAGEM
-    ========================================= */
+    .client-name {
 
-    .character-cell {
+        font-weight: 650;
 
-        display: flex;
-
-        align-items: center;
-
-        gap: 7px;
+        color: #111827;
 
         white-space: nowrap;
 
     }
 
 
+    .client-label {
+
+        color: #9ca3af;
+
+        font-size: 10px;
+
+    }
+
+
+    /* =========================================================
+       PERSONAGEM
+    ========================================================= */
+
+    .character-cell {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        white-space: nowrap;
+
+        font-weight: 550;
+
+    }
+
+
     .character-icon {
 
-        width: 28px;
+        width: 30px;
+        height: 30px;
 
-        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
 
-        border-radius: 7px;
+        border-radius: 8px;
 
         background: #f3e8ff;
 
         color: #7e22ce;
 
-        display: flex;
-
-        align-items: center;
-
-        justify-content: center;
-
     }
 
 
-    /* =========================================
+    /* =========================================================
        DATA
-    ========================================= */
+    ========================================================= */
 
     .date-cell {
 
@@ -361,6 +372,8 @@ Eventos
 
         white-space: nowrap;
 
+        font-weight: 550;
+
     }
 
 
@@ -371,9 +384,9 @@ Eventos
     }
 
 
-    /* =========================================
+    /* =========================================================
        HORÁRIO
-    ========================================= */
+    ========================================================= */
 
     .time-cell {
 
@@ -385,12 +398,11 @@ Eventos
 
         background: #f3f4f6;
 
-        padding:
-            5px 8px;
+        padding: 6px 9px;
 
-        border-radius: 6px;
+        border-radius: 7px;
 
-        font-weight: 600;
+        font-weight: 650;
 
         white-space: nowrap;
 
@@ -398,19 +410,17 @@ Eventos
 
 
     .time-cell i {
-
         color: #6b7280;
-
     }
 
 
-    /* =========================================
+    /* =========================================================
        VALOR
-    ========================================= */
+    ========================================================= */
 
     .value-cell {
 
-        font-weight: 700;
+        font-weight: 750;
 
         color: #15803d;
 
@@ -419,22 +429,35 @@ Eventos
     }
 
 
-    /* =========================================
+    /* =========================================================
        PAGAMENTO
-    ========================================= */
+    ========================================================= */
 
     .payment-cell {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 6px;
 
         color: #6b7280;
 
         font-size: 12px;
 
+        white-space: nowrap;
+
     }
 
 
-    /* =========================================
+    .payment-cell i {
+        color: #9ca3af;
+    }
+
+
+    /* =========================================================
        STATUS
-    ========================================= */
+    ========================================================= */
 
     .status-badge {
 
@@ -442,16 +465,15 @@ Eventos
 
         align-items: center;
 
-        gap: 5px;
+        gap: 6px;
 
-        padding:
-            6px 9px;
+        padding: 6px 10px;
 
-        border-radius: 7px;
+        border-radius: 8px;
 
-        font-size: 11px;
+        font-size: 10px;
 
-        font-weight: 700;
+        font-weight: 750;
 
         white-space: nowrap;
 
@@ -461,7 +483,6 @@ Eventos
     .status-pago {
 
         background: #dcfce7;
-
         color: #166534;
 
     }
@@ -470,7 +491,6 @@ Eventos
     .status-finalizado {
 
         background: #dbeafe;
-
         color: #1e40af;
 
     }
@@ -479,7 +499,6 @@ Eventos
     .status-confirmado {
 
         background: #e0f2fe;
-
         color: #0369a1;
 
     }
@@ -488,7 +507,6 @@ Eventos
     .status-pendente {
 
         background: #fef3c7;
-
         color: #92400e;
 
     }
@@ -497,15 +515,55 @@ Eventos
     .status-outro {
 
         background: #f3f4f6;
-
         color: #4b5563;
 
     }
 
 
-    /* =========================================
+    /* =========================================================
+       GOOGLE CALENDAR
+    ========================================================= */
+
+    .calendar-badge {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        padding: 6px 9px;
+
+        border-radius: 8px;
+
+        font-size: 10px;
+
+        font-weight: 650;
+
+        white-space: nowrap;
+
+    }
+
+
+    .calendar-connected {
+
+        background: #dcfce7;
+        color: #166534;
+
+    }
+
+
+    .calendar-pending {
+
+        background: #f3f4f6;
+        color: #6b7280;
+
+    }
+
+
+    /* =========================================================
        AÇÕES
-    ========================================= */
+    ========================================================= */
 
     .actions-cell {
 
@@ -513,7 +571,7 @@ Eventos
 
         align-items: center;
 
-        gap: 6px;
+        gap: 7px;
 
         white-space: nowrap;
 
@@ -522,22 +580,21 @@ Eventos
 
     .action-btn {
 
-        width: 34px;
-
-        height: 34px;
+        width: 35px;
+        height: 35px;
 
         display: inline-flex;
 
         align-items: center;
-
         justify-content: center;
 
-        border-radius: 8px;
+        border-radius: 9px;
 
         border: 1px solid;
 
         transition:
             transform .15s ease,
+            box-shadow .15s ease,
             background .15s ease;
 
     }
@@ -547,12 +604,15 @@ Eventos
 
         transform: translateY(-1px);
 
+        box-shadow:
+            0 4px 10px rgba(0,0,0,.08);
+
     }
 
 
     .edit-btn {
 
-        background: #fff7d6;
+        background: #fff8df;
 
         border-color: #fde68a;
 
@@ -590,55 +650,51 @@ Eventos
     }
 
 
-    /* =========================================
+    /* =========================================================
        ESTADO VAZIO
-    ========================================= */
+    ========================================================= */
 
     .empty-events {
 
         text-align: center;
 
-        padding:
-            65px 20px;
+        padding: 70px 20px;
 
     }
 
 
     .empty-icon {
 
-        width: 65px;
+        width: 70px;
+        height: 70px;
 
-        height: 65px;
-
-        margin:
-            0 auto 16px;
+        margin: 0 auto 18px;
 
         display: flex;
 
         align-items: center;
-
         justify-content: center;
 
-        border-radius: 17px;
+        border-radius: 18px;
 
         background: #f3f4f6;
 
         color: #9ca3af;
 
-        font-size: 27px;
+        font-size: 29px;
 
     }
 
 
     .empty-title {
 
-        font-weight: 700;
+        font-weight: 750;
 
         color: #374151;
 
-        font-size: 16px;
+        font-size: 17px;
 
-        margin-bottom: 5px;
+        margin-bottom: 6px;
 
     }
 
@@ -649,14 +705,35 @@ Eventos
 
         font-size: 13px;
 
-        margin-bottom: 18px;
+        max-width: 420px;
+
+        margin: 0 auto 20px;
 
     }
 
 
-    /* =========================================
+    /* =========================================================
+       RODAPÉ DA TABELA
+    ========================================================= */
+
+    .events-footer {
+
+        padding: 13px 20px;
+
+        border-top: 1px solid #e5e7eb;
+
+        background: #fafafa;
+
+        color: #9ca3af;
+
+        font-size: 11px;
+
+    }
+
+
+    /* =========================================================
        RESPONSIVO
-    ========================================= */
+    ========================================================= */
 
     @media (max-width: 768px) {
 
@@ -664,17 +741,23 @@ Eventos
 
             align-items: flex-start;
 
-            gap: 15px;
-
             flex-direction: column;
 
         }
 
 
+        .events-title-area {
+            width: 100%;
+        }
+
+
+        .new-event-btn {
+            width: 100%;
+        }
+
+
         .events-page-title {
-
             font-size: 23px;
-
         }
 
 
@@ -682,16 +765,16 @@ Eventos
 
             align-items: flex-start;
 
-            gap: 10px;
-
             flex-direction: column;
+
+            gap: 12px;
 
         }
 
 
-        .events-table {
+        .events-container {
 
-            min-width: 1000px;
+            border-radius: 13px;
 
         }
 
@@ -699,27 +782,43 @@ Eventos
 
 </style>
 
+<div class="events-page">
 
-<!-- =========================================
+```
+<!-- =====================================================
      CABEÇALHO
-========================================= -->
+====================================================== -->
 
 <div class="events-page-header">
 
 
-    <div>
+    <div class="events-title-area">
 
-        <h1 class="events-page-title">
 
-            Eventos
+        <div class="events-title-icon">
 
-        </h1>
-
-        <div class="events-page-description">
-
-            Gerencie seus eventos, pagamentos e personagens.
+            <i class="bi bi-calendar-event"></i>
 
         </div>
+
+
+        <div>
+
+            <h1 class="events-page-title">
+
+                Eventos
+
+            </h1>
+
+
+            <div class="events-page-description">
+
+                Gerencie sua agenda, pagamentos e personagens.
+
+            </div>
+
+        </div>
+
 
     </div>
 
@@ -739,9 +838,9 @@ Eventos
 </div>
 
 
-<!-- =========================================
+<!-- =====================================================
      CONTAINER
-========================================= -->
+====================================================== -->
 
 <div class="events-container">
 
@@ -756,14 +855,19 @@ Eventos
 
             <div class="events-count-icon">
 
-                <i class="bi bi-calendar-event"></i>
+                <i class="bi bi-calendar-check"></i>
 
             </div>
 
 
             <span>
 
-                {{ eventos|length }}
+                <span class="events-count-number">
+
+                    {{ eventos|length }}
+
+                </span>
+
 
                 {% if eventos|length == 1 %}
 
@@ -781,24 +885,15 @@ Eventos
         </div>
 
 
-        <div class="calendar-status">
-
-            <i class="bi bi-google"></i>
-
-            Google Calendar sincronizado
-
-        </div>
-
-
     </div>
 
 
-    <!-- =====================================
-         EVENTOS
-    ====================================== -->
-
     {% if eventos %}
 
+
+        <!-- =================================================
+             TABELA
+        ================================================== -->
 
         <div class="table-responsive">
 
@@ -810,53 +905,23 @@ Eventos
 
                     <tr>
 
-                        <th>
+                        <th>Cliente</th>
 
-                            Cliente
+                        <th>Personagem</th>
 
-                        </th>
+                        <th>Data</th>
 
-                        <th>
+                        <th>Horário</th>
 
-                            Personagem
+                        <th>Valor</th>
 
-                        </th>
+                        <th>Pagamento</th>
 
-                        <th>
+                        <th>Status</th>
 
-                            Data
+                        <th>Google</th>
 
-                        </th>
-
-                        <th>
-
-                            Horário
-
-                        </th>
-
-                        <th>
-
-                            Valor
-
-                        </th>
-
-                        <th>
-
-                            Pagamento
-
-                        </th>
-
-                        <th>
-
-                            Status
-
-                        </th>
-
-                        <th>
-
-                            Ações
-
-                        </th>
+                        <th>Ações</th>
 
                     </tr>
 
@@ -886,9 +951,19 @@ Eventos
                                 </div>
 
 
-                                <div class="client-name">
+                                <div class="client-info">
 
-                                    {{ evento.cliente.nome }}
+                                    <div class="client-name">
+
+                                        {{ evento.cliente.nome }}
+
+                                    </div>
+
+                                    <div class="client-label">
+
+                                        Cliente
+
+                                    </div>
 
                                 </div>
 
@@ -970,6 +1045,25 @@ Eventos
 
                             <span class="payment-cell">
 
+                                {% if evento.pagamento == "Pix" %}
+
+                                    <i class="bi bi-qr-code"></i>
+
+                                {% elif evento.pagamento == "Dinheiro" %}
+
+                                    <i class="bi bi-cash"></i>
+
+                                {% elif evento.pagamento == "Cartão" %}
+
+                                    <i class="bi bi-credit-card"></i>
+
+                                {% else %}
+
+                                    <i class="bi bi-wallet2"></i>
+
+                                {% endif %}
+
+
                                 {{ evento.pagamento or "Não informado" }}
 
                             </span>
@@ -984,9 +1078,7 @@ Eventos
 
                             {% if evento.status == "Pago" %}
 
-                                <span
-                                    class="status-badge status-pago"
-                                >
+                                <span class="status-badge status-pago">
 
                                     <i class="bi bi-check-circle-fill"></i>
 
@@ -997,9 +1089,7 @@ Eventos
 
                             {% elif evento.status == "Finalizado" %}
 
-                                <span
-                                    class="status-badge status-finalizado"
-                                >
+                                <span class="status-badge status-finalizado">
 
                                     <i class="bi bi-check2-all"></i>
 
@@ -1010,9 +1100,7 @@ Eventos
 
                             {% elif evento.status == "Confirmado" %}
 
-                                <span
-                                    class="status-badge status-confirmado"
-                                >
+                                <span class="status-badge status-confirmado">
 
                                     <i class="bi bi-check2"></i>
 
@@ -1023,9 +1111,7 @@ Eventos
 
                             {% elif evento.status == "Pendente" %}
 
-                                <span
-                                    class="status-badge status-pendente"
-                                >
+                                <span class="status-badge status-pendente">
 
                                     <i class="bi bi-clock-fill"></i>
 
@@ -1036,13 +1122,42 @@ Eventos
 
                             {% else %}
 
-                                <span
-                                    class="status-badge status-outro"
-                                >
+                                <span class="status-badge status-outro">
 
                                     <i class="bi bi-info-circle"></i>
 
                                     {{ evento.status }}
+
+                                </span>
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <!-- GOOGLE CALENDAR -->
+
+                        <td>
+
+
+                            {% if evento.google_calendar_event_id %}
+
+                                <span class="calendar-badge calendar-connected">
+
+                                    <i class="bi bi-google"></i>
+
+                                    Sincronizado
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="calendar-badge calendar-pending">
+
+                                    <i class="bi bi-dash-circle"></i>
+
+                                    Não sincronizado
 
                                 </span>
 
@@ -1081,18 +1196,16 @@ Eventos
                                     style="display:inline;"
                                 >
 
-
                                     <button
                                         type="submit"
                                         class="action-btn delete-btn"
                                         title="Excluir evento"
-                                        onclick="return confirm('Deseja excluir este evento?')"
+                                        onclick="return confirm('Deseja realmente excluir este evento?')"
                                     >
 
                                         <i class="bi bi-trash3-fill"></i>
 
                                     </button>
-
 
                                 </form>
 
@@ -1118,10 +1231,21 @@ Eventos
         </div>
 
 
+        <div class="events-footer">
+
+            <i class="bi bi-info-circle me-1"></i>
+
+            Os eventos sincronizados possuem integração com o Google Calendar.
+
+        </div>
+
+
     {% else %}
 
 
-        <!-- ESTADO VAZIO -->
+        <!-- =================================================
+             ESTADO VAZIO
+        ================================================== -->
 
         <div class="empty-events">
 
@@ -1142,19 +1266,20 @@ Eventos
 
             <div class="empty-description">
 
-                Cadastre seu primeiro evento para começar a organizar sua agenda.
+                Cadastre seu primeiro evento para começar a organizar
+                sua agenda e controlar seus serviços.
 
             </div>
 
 
             <a
                 href="{{ url_for('eventos.novo') }}"
-                class="btn btn-primary"
+                class="btn btn-primary new-event-btn"
             >
 
-                <i class="bi bi-plus-lg"></i>
+                <i class="bi bi-plus-lg me-1"></i>
 
-                Cadastrar evento
+                Cadastrar primeiro evento
 
             </a>
 
@@ -1166,8 +1291,10 @@ Eventos
 
 
 </div>
+```
 
+</div>
 
 {% endblock %}
-```
+
 

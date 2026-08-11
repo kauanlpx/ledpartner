@@ -25,17 +25,27 @@ eventos_bp = Blueprint(
 )
 
 
+# =========================================================
+# LISTAR EVENTOS
+# =========================================================
+
 @eventos_bp.route("/")
 @login_required
 def listar():
 
-    eventos = Evento.query.all()
+    eventos = Evento.query.order_by(
+        Evento.data.desc()
+    ).all()
 
     return render_template(
         "eventos/lista.html",
         eventos=eventos
     )
 
+
+# =========================================================
+# NOVO EVENTO
+# =========================================================
 
 @eventos_bp.route(
     "/novo",
@@ -46,7 +56,6 @@ def novo():
 
     clientes = Cliente.query.all()
     personagens = Personagem.query.all()
-
 
     if request.method == "POST":
 
@@ -82,15 +91,16 @@ def novo():
 
         )
 
-
         db.session.add(evento)
 
+        # Gera o ID do evento antes de criar
+        # o registro financeiro.
         db.session.flush()
 
 
-        # ==================================
+        # =====================================================
         # FINANCEIRO
-        # ==================================
+        # =====================================================
 
         financeiro = Financeiro(
 
@@ -111,19 +121,17 @@ def novo():
 
         )
 
-
         db.session.add(financeiro)
 
 
-        # ==================================
+        # =====================================================
         # GOOGLE CALENDAR
-        # ==================================
+        # =====================================================
 
         titulo = (
             f"🤖 LedPartner - "
             f"{evento.cliente.nome}"
         )
-
 
         descricao = (
             f"Cliente: {evento.cliente.nome}\n"
@@ -153,11 +161,9 @@ def novo():
 
             )
 
-
             evento.google_calendar_event_id = (
                 resultado_google.get("id")
             )
-
 
             print(
                 "Google Calendar:",
@@ -189,6 +195,10 @@ def novo():
         personagens=personagens
     )
 
+
+# =========================================================
+# EDITAR EVENTO
+# =========================================================
 
 @eventos_bp.route(
     "/<int:id>/editar",
@@ -234,9 +244,9 @@ def editar(id):
         evento.status = request.form["status"]
 
 
-        # ==================================
+        # =====================================================
         # FINANCEIRO
-        # ==================================
+        # =====================================================
 
         financeiro = Financeiro.query.filter_by(
             evento_id=evento.id
@@ -281,9 +291,9 @@ def editar(id):
             db.session.add(financeiro)
 
 
-        # ==================================
+        # =====================================================
         # GOOGLE CALENDAR
-        # ==================================
+        # =====================================================
 
         if evento.google_calendar_event_id:
 
@@ -291,7 +301,6 @@ def editar(id):
                 f"🤖 LedPartner - "
                 f"{evento.cliente.nome}"
             )
-
 
             descricao = (
                 f"Cliente: {evento.cliente.nome}\n"
@@ -360,6 +369,10 @@ def editar(id):
     )
 
 
+# =========================================================
+# EXCLUIR EVENTO
+# =========================================================
+
 @eventos_bp.route(
     "/<int:id>/excluir",
     methods=["POST"]
@@ -370,9 +383,9 @@ def excluir(id):
     evento = Evento.query.get_or_404(id)
 
 
-    # ==================================
+    # =====================================================
     # GOOGLE CALENDAR
-    # ==================================
+    # =====================================================
 
     if evento.google_calendar_event_id:
 
@@ -381,6 +394,7 @@ def excluir(id):
             excluir_evento_calendar(
                 evento.google_calendar_event_id
             )
+
 
         except Exception as erro:
 
@@ -392,9 +406,9 @@ def excluir(id):
             print(erro)
 
 
-    # ==================================
+    # =====================================================
     # FINANCEIRO
-    # ==================================
+    # =====================================================
 
     financeiro = Financeiro.query.filter_by(
         evento_id=evento.id
@@ -408,14 +422,13 @@ def excluir(id):
         )
 
 
-    # ==================================
+    # =====================================================
     # EVENTO
-    # ==================================
+    # =====================================================
 
     db.session.delete(
         evento
     )
-
 
     db.session.commit()
 
