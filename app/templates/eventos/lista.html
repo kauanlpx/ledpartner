@@ -1,0 +1,1173 @@
+```html
+{% extends "base.html" %}
+
+{% block titulo %}
+Eventos
+{% endblock %}
+
+
+{% block conteudo %}
+
+<style>
+
+    /* =========================================
+       CABEÇALHO
+    ========================================= */
+
+    .events-page-header {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin-bottom: 25px;
+
+    }
+
+
+    .events-page-title {
+
+        font-size: 27px;
+
+        font-weight: 700;
+
+        color: #111827;
+
+        margin: 0;
+
+    }
+
+
+    .events-page-description {
+
+        color: #6b7280;
+
+        font-size: 13px;
+
+        margin-top: 5px;
+
+    }
+
+
+    .new-event-btn {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        padding:
+            10px 16px;
+
+        border-radius: 9px;
+
+        font-weight: 600;
+
+    }
+
+
+    /* =========================================
+       CARD PRINCIPAL
+    ========================================= */
+
+    .events-container {
+
+        background: white;
+
+        border:
+            1px solid #e5e7eb;
+
+        border-radius: 16px;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 4px 18px
+            rgba(15,23,42,.05);
+
+    }
+
+
+    /* =========================================
+       BARRA SUPERIOR
+    ========================================= */
+
+    .events-toolbar {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        padding:
+            18px 22px;
+
+        border-bottom:
+            1px solid #e5e7eb;
+
+    }
+
+
+    .events-count {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 9px;
+
+        color: #374151;
+
+        font-size: 13px;
+
+        font-weight: 600;
+
+    }
+
+
+    .events-count-icon {
+
+        width: 34px;
+
+        height: 34px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 9px;
+
+        background: #fff7d6;
+
+        color: #a16207;
+
+    }
+
+
+    .calendar-status {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        color: #15803d;
+
+        background: #dcfce7;
+
+        padding:
+            6px 10px;
+
+        border-radius: 7px;
+
+        font-size: 11px;
+
+        font-weight: 600;
+
+    }
+
+
+    .calendar-status i {
+
+        font-size: 13px;
+
+    }
+
+
+    /* =========================================
+       TABELA
+    ========================================= */
+
+    .events-table {
+
+        margin: 0;
+
+    }
+
+
+    .events-table thead th {
+
+        background: #fafafa;
+
+        border-bottom:
+            1px solid #e5e7eb;
+
+        color: #6b7280;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        text-transform: uppercase;
+
+        letter-spacing: .5px;
+
+        padding:
+            14px 16px;
+
+        white-space: nowrap;
+
+    }
+
+
+    .events-table tbody td {
+
+        padding:
+            15px 16px;
+
+        vertical-align: middle;
+
+        border-bottom:
+            1px solid #f0f0f0;
+
+        font-size: 13px;
+
+        color: #374151;
+
+    }
+
+
+    .events-table tbody tr:last-child td {
+
+        border-bottom: none;
+
+    }
+
+
+    .events-table tbody tr {
+
+        transition:
+            background .15s ease;
+
+    }
+
+
+    .events-table tbody tr:hover {
+
+        background: #fafafa;
+
+    }
+
+
+    /* =========================================
+       CLIENTE
+    ========================================= */
+
+    .client-cell {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        min-width: 160px;
+
+    }
+
+
+    .client-avatar {
+
+        width: 35px;
+
+        height: 35px;
+
+        flex-shrink: 0;
+
+        border-radius: 9px;
+
+        background: #f3f4f6;
+
+        color: #4b5563;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-weight: 700;
+
+        font-size: 13px;
+
+    }
+
+
+    .client-name {
+
+        font-weight: 600;
+
+        color: #111827;
+
+    }
+
+
+    /* =========================================
+       PERSONAGEM
+    ========================================= */
+
+    .character-cell {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 7px;
+
+        white-space: nowrap;
+
+    }
+
+
+    .character-icon {
+
+        width: 28px;
+
+        height: 28px;
+
+        border-radius: 7px;
+
+        background: #f3e8ff;
+
+        color: #7e22ce;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+    }
+
+
+    /* =========================================
+       DATA
+    ========================================= */
+
+    .date-cell {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 7px;
+
+        white-space: nowrap;
+
+    }
+
+
+    .date-cell i {
+
+        color: #9ca3af;
+
+    }
+
+
+    /* =========================================
+       HORÁRIO
+    ========================================= */
+
+    .time-cell {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        background: #f3f4f6;
+
+        padding:
+            5px 8px;
+
+        border-radius: 6px;
+
+        font-weight: 600;
+
+        white-space: nowrap;
+
+    }
+
+
+    .time-cell i {
+
+        color: #6b7280;
+
+    }
+
+
+    /* =========================================
+       VALOR
+    ========================================= */
+
+    .value-cell {
+
+        font-weight: 700;
+
+        color: #15803d;
+
+        white-space: nowrap;
+
+    }
+
+
+    /* =========================================
+       PAGAMENTO
+    ========================================= */
+
+    .payment-cell {
+
+        color: #6b7280;
+
+        font-size: 12px;
+
+    }
+
+
+    /* =========================================
+       STATUS
+    ========================================= */
+
+    .status-badge {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 5px;
+
+        padding:
+            6px 9px;
+
+        border-radius: 7px;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        white-space: nowrap;
+
+    }
+
+
+    .status-pago {
+
+        background: #dcfce7;
+
+        color: #166534;
+
+    }
+
+
+    .status-finalizado {
+
+        background: #dbeafe;
+
+        color: #1e40af;
+
+    }
+
+
+    .status-confirmado {
+
+        background: #e0f2fe;
+
+        color: #0369a1;
+
+    }
+
+
+    .status-pendente {
+
+        background: #fef3c7;
+
+        color: #92400e;
+
+    }
+
+
+    .status-outro {
+
+        background: #f3f4f6;
+
+        color: #4b5563;
+
+    }
+
+
+    /* =========================================
+       AÇÕES
+    ========================================= */
+
+    .actions-cell {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        white-space: nowrap;
+
+    }
+
+
+    .action-btn {
+
+        width: 34px;
+
+        height: 34px;
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 8px;
+
+        border: 1px solid;
+
+        transition:
+            transform .15s ease,
+            background .15s ease;
+
+    }
+
+
+    .action-btn:hover {
+
+        transform: translateY(-1px);
+
+    }
+
+
+    .edit-btn {
+
+        background: #fff7d6;
+
+        border-color: #fde68a;
+
+        color: #a16207;
+
+    }
+
+
+    .edit-btn:hover {
+
+        background: #fef3c7;
+
+        color: #92400e;
+
+    }
+
+
+    .delete-btn {
+
+        background: #fef2f2;
+
+        border-color: #fecaca;
+
+        color: #dc2626;
+
+    }
+
+
+    .delete-btn:hover {
+
+        background: #fee2e2;
+
+        color: #b91c1c;
+
+    }
+
+
+    /* =========================================
+       ESTADO VAZIO
+    ========================================= */
+
+    .empty-events {
+
+        text-align: center;
+
+        padding:
+            65px 20px;
+
+    }
+
+
+    .empty-icon {
+
+        width: 65px;
+
+        height: 65px;
+
+        margin:
+            0 auto 16px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 17px;
+
+        background: #f3f4f6;
+
+        color: #9ca3af;
+
+        font-size: 27px;
+
+    }
+
+
+    .empty-title {
+
+        font-weight: 700;
+
+        color: #374151;
+
+        font-size: 16px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .empty-description {
+
+        color: #9ca3af;
+
+        font-size: 13px;
+
+        margin-bottom: 18px;
+
+    }
+
+
+    /* =========================================
+       RESPONSIVO
+    ========================================= */
+
+    @media (max-width: 768px) {
+
+        .events-page-header {
+
+            align-items: flex-start;
+
+            gap: 15px;
+
+            flex-direction: column;
+
+        }
+
+
+        .events-page-title {
+
+            font-size: 23px;
+
+        }
+
+
+        .events-toolbar {
+
+            align-items: flex-start;
+
+            gap: 10px;
+
+            flex-direction: column;
+
+        }
+
+
+        .events-table {
+
+            min-width: 1000px;
+
+        }
+
+    }
+
+</style>
+
+
+<!-- =========================================
+     CABEÇALHO
+========================================= -->
+
+<div class="events-page-header">
+
+
+    <div>
+
+        <h1 class="events-page-title">
+
+            Eventos
+
+        </h1>
+
+        <div class="events-page-description">
+
+            Gerencie seus eventos, pagamentos e personagens.
+
+        </div>
+
+    </div>
+
+
+    <a
+        href="{{ url_for('eventos.novo') }}"
+        class="btn btn-primary new-event-btn"
+    >
+
+        <i class="bi bi-plus-lg"></i>
+
+        Novo evento
+
+    </a>
+
+
+</div>
+
+
+<!-- =========================================
+     CONTAINER
+========================================= -->
+
+<div class="events-container">
+
+
+    <!-- TOOLBAR -->
+
+    <div class="events-toolbar">
+
+
+        <div class="events-count">
+
+
+            <div class="events-count-icon">
+
+                <i class="bi bi-calendar-event"></i>
+
+            </div>
+
+
+            <span>
+
+                {{ eventos|length }}
+
+                {% if eventos|length == 1 %}
+
+                    evento cadastrado
+
+                {% else %}
+
+                    eventos cadastrados
+
+                {% endif %}
+
+            </span>
+
+
+        </div>
+
+
+        <div class="calendar-status">
+
+            <i class="bi bi-google"></i>
+
+            Google Calendar sincronizado
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================
+         EVENTOS
+    ====================================== -->
+
+    {% if eventos %}
+
+
+        <div class="table-responsive">
+
+
+            <table class="table events-table">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+
+                            Cliente
+
+                        </th>
+
+                        <th>
+
+                            Personagem
+
+                        </th>
+
+                        <th>
+
+                            Data
+
+                        </th>
+
+                        <th>
+
+                            Horário
+
+                        </th>
+
+                        <th>
+
+                            Valor
+
+                        </th>
+
+                        <th>
+
+                            Pagamento
+
+                        </th>
+
+                        <th>
+
+                            Status
+
+                        </th>
+
+                        <th>
+
+                            Ações
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for evento in eventos %}
+
+
+                    <tr>
+
+
+                        <!-- CLIENTE -->
+
+                        <td>
+
+                            <div class="client-cell">
+
+
+                                <div class="client-avatar">
+
+                                    {{ evento.cliente.nome[0]|upper }}
+
+                                </div>
+
+
+                                <div class="client-name">
+
+                                    {{ evento.cliente.nome }}
+
+                                </div>
+
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- PERSONAGEM -->
+
+                        <td>
+
+                            <div class="character-cell">
+
+
+                                <div class="character-icon">
+
+                                    <i class="bi bi-robot"></i>
+
+                                </div>
+
+
+                                {{ evento.personagem.nome }}
+
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- DATA -->
+
+                        <td>
+
+                            <div class="date-cell">
+
+                                <i class="bi bi-calendar3"></i>
+
+                                {{ evento.data.strftime("%d/%m/%Y") }}
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- HORÁRIO -->
+
+                        <td>
+
+                            <span class="time-cell">
+
+                                <i class="bi bi-clock"></i>
+
+                                {{ evento.horario.strftime("%H:%M") }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- VALOR -->
+
+                        <td>
+
+                            <span class="value-cell">
+
+                                R$
+                                {{ "%.2f"|format(evento.valor) }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- PAGAMENTO -->
+
+                        <td>
+
+                            <span class="payment-cell">
+
+                                {{ evento.pagamento or "Não informado" }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+
+                            {% if evento.status == "Pago" %}
+
+                                <span
+                                    class="status-badge status-pago"
+                                >
+
+                                    <i class="bi bi-check-circle-fill"></i>
+
+                                    Pago
+
+                                </span>
+
+
+                            {% elif evento.status == "Finalizado" %}
+
+                                <span
+                                    class="status-badge status-finalizado"
+                                >
+
+                                    <i class="bi bi-check2-all"></i>
+
+                                    Finalizado
+
+                                </span>
+
+
+                            {% elif evento.status == "Confirmado" %}
+
+                                <span
+                                    class="status-badge status-confirmado"
+                                >
+
+                                    <i class="bi bi-check2"></i>
+
+                                    Confirmado
+
+                                </span>
+
+
+                            {% elif evento.status == "Pendente" %}
+
+                                <span
+                                    class="status-badge status-pendente"
+                                >
+
+                                    <i class="bi bi-clock-fill"></i>
+
+                                    Pendente
+
+                                </span>
+
+
+                            {% else %}
+
+                                <span
+                                    class="status-badge status-outro"
+                                >
+
+                                    <i class="bi bi-info-circle"></i>
+
+                                    {{ evento.status }}
+
+                                </span>
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <!-- AÇÕES -->
+
+                        <td>
+
+
+                            <div class="actions-cell">
+
+
+                                <!-- EDITAR -->
+
+                                <a
+                                    href="{{ url_for('eventos.editar', id=evento.id) }}"
+                                    class="action-btn edit-btn"
+                                    title="Editar evento"
+                                >
+
+                                    <i class="bi bi-pencil-fill"></i>
+
+                                </a>
+
+
+                                <!-- EXCLUIR -->
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('eventos.excluir', id=evento.id) }}"
+                                    style="display:inline;"
+                                >
+
+
+                                    <button
+                                        type="submit"
+                                        class="action-btn delete-btn"
+                                        title="Excluir evento"
+                                        onclick="return confirm('Deseja excluir este evento?')"
+                                    >
+
+                                        <i class="bi bi-trash3-fill"></i>
+
+                                    </button>
+
+
+                                </form>
+
+
+                            </div>
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- ESTADO VAZIO -->
+
+        <div class="empty-events">
+
+
+            <div class="empty-icon">
+
+                <i class="bi bi-calendar-x"></i>
+
+            </div>
+
+
+            <div class="empty-title">
+
+                Nenhum evento cadastrado
+
+            </div>
+
+
+            <div class="empty-description">
+
+                Cadastre seu primeiro evento para começar a organizar sua agenda.
+
+            </div>
+
+
+            <a
+                href="{{ url_for('eventos.novo') }}"
+                class="btn btn-primary"
+            >
+
+                <i class="bi bi-plus-lg"></i>
+
+                Cadastrar evento
+
+            </a>
+
+
+        </div>
+
+
+    {% endif %}
+
+
+</div>
+
+
+{% endblock %}
+```
+

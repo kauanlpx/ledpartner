@@ -1,0 +1,1008 @@
+```html
+{% extends "base.html" %}
+
+{% block titulo %}
+Financeiro
+{% endblock %}
+
+
+{% block conteudo %}
+
+<style>
+
+    /* =========================================
+       CABEÇALHO
+    ========================================= */
+
+    .finance-page-header {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin-bottom: 25px;
+
+    }
+
+
+    .finance-page-title {
+
+        font-size: 27px;
+
+        font-weight: 700;
+
+        color: #111827;
+
+        margin: 0;
+
+    }
+
+
+    .finance-page-description {
+
+        color: #6b7280;
+
+        font-size: 13px;
+
+        margin-top: 5px;
+
+    }
+
+
+    /* =========================================
+       CARDS FINANCEIROS
+    ========================================= */
+
+    .finance-card {
+
+        position: relative;
+
+        background: #ffffff;
+
+        border:
+            1px solid #e5e7eb;
+
+        border-radius: 16px;
+
+        padding: 22px;
+
+        min-height: 145px;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 4px 18px
+            rgba(15,23,42,.05);
+
+        transition:
+            transform .2s ease,
+            box-shadow .2s ease;
+
+    }
+
+
+    .finance-card:hover {
+
+        transform:
+            translateY(-2px);
+
+        box-shadow:
+            0 8px 25px
+            rgba(15,23,42,.08);
+
+    }
+
+
+    .finance-card-icon {
+
+        width: 43px;
+
+        height: 43px;
+
+        border-radius: 12px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 19px;
+
+        margin-bottom: 14px;
+
+    }
+
+
+    .finance-card-success
+    .finance-card-icon {
+
+        background: #dcfce7;
+
+        color: #15803d;
+
+    }
+
+
+    .finance-card-warning
+    .finance-card-icon {
+
+        background: #fef3c7;
+
+        color: #b45309;
+
+    }
+
+
+    .finance-card-label {
+
+        color: #6b7280;
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+        text-transform: uppercase;
+
+        letter-spacing: .4px;
+
+        margin-bottom: 4px;
+
+    }
+
+
+    .finance-card-value {
+
+        font-size: 25px;
+
+        font-weight: 750;
+
+        color: #111827;
+
+    }
+
+
+    .finance-card-success
+    .finance-card-value {
+
+        color: #15803d;
+
+    }
+
+
+    .finance-card-warning
+    .finance-card-value {
+
+        color: #b45309;
+
+    }
+
+
+    /* =========================================
+       CARD DA TABELA
+    ========================================= */
+
+    .finance-container {
+
+        background: #ffffff;
+
+        border:
+            1px solid #e5e7eb;
+
+        border-radius: 16px;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 4px 18px
+            rgba(15,23,42,.05);
+
+    }
+
+
+    .finance-toolbar {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        padding:
+            18px 22px;
+
+        border-bottom:
+            1px solid #e5e7eb;
+
+    }
+
+
+    .finance-toolbar-title {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        margin: 0;
+
+        color: #111827;
+
+        font-size: 16px;
+
+        font-weight: 700;
+
+    }
+
+
+    .finance-toolbar-icon {
+
+        width: 34px;
+
+        height: 34px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 9px;
+
+        background: #ecfdf5;
+
+        color: #059669;
+
+    }
+
+
+    .finance-count {
+
+        color: #9ca3af;
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+    }
+
+
+    /* =========================================
+       TABELA
+    ========================================= */
+
+    .finance-table {
+
+        margin: 0;
+
+    }
+
+
+    .finance-table thead th {
+
+        background: #fafafa;
+
+        border-bottom:
+            1px solid #e5e7eb;
+
+        color: #6b7280;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        text-transform: uppercase;
+
+        letter-spacing: .5px;
+
+        padding:
+            14px 18px;
+
+        white-space: nowrap;
+
+    }
+
+
+    .finance-table tbody td {
+
+        padding:
+            15px 18px;
+
+        vertical-align: middle;
+
+        border-bottom:
+            1px solid #f0f0f0;
+
+        font-size: 13px;
+
+        color: #374151;
+
+    }
+
+
+    .finance-table tbody tr:last-child td {
+
+        border-bottom: none;
+
+    }
+
+
+    .finance-table tbody tr {
+
+        transition:
+            background .15s ease;
+
+    }
+
+
+    .finance-table tbody tr:hover {
+
+        background: #fafafa;
+
+    }
+
+
+    /* =========================================
+       DATA
+    ========================================= */
+
+    .date-cell {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        white-space: nowrap;
+
+    }
+
+
+    .date-icon {
+
+        color: #9ca3af;
+
+    }
+
+
+    /* =========================================
+       DESCRIÇÃO
+    ========================================= */
+
+    .description-cell {
+
+        font-weight: 600;
+
+        color: #111827;
+
+    }
+
+
+    /* =========================================
+       TIPO
+    ========================================= */
+
+    .finance-badge {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        padding:
+            6px 10px;
+
+        border-radius: 7px;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        white-space: nowrap;
+
+    }
+
+
+    .badge-entry {
+
+        background: #dcfce7;
+
+        color: #166534;
+
+    }
+
+
+    .badge-expense {
+
+        background: #fee2e2;
+
+        color: #991b1b;
+
+    }
+
+
+    /* =========================================
+       VALOR
+    ========================================= */
+
+    .entry-value {
+
+        color: #15803d;
+
+        font-weight: 700;
+
+        white-space: nowrap;
+
+    }
+
+
+    .expense-value {
+
+        color: #dc2626;
+
+        font-weight: 700;
+
+        white-space: nowrap;
+
+    }
+
+
+    /* =========================================
+       STATUS
+    ========================================= */
+
+    .status-paid {
+
+        background: #dcfce7;
+
+        color: #166534;
+
+    }
+
+
+    .status-pending {
+
+        background: #fef3c7;
+
+        color: #92400e;
+
+    }
+
+
+    .status-other {
+
+        background: #f3f4f6;
+
+        color: #4b5563;
+
+    }
+
+
+    /* =========================================
+       ESTADO VAZIO
+    ========================================= */
+
+    .empty-finance {
+
+        text-align: center;
+
+        padding:
+            65px 20px;
+
+    }
+
+
+    .empty-icon {
+
+        width: 65px;
+
+        height: 65px;
+
+        margin:
+            0 auto 16px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 17px;
+
+        background: #f3f4f6;
+
+        color: #9ca3af;
+
+        font-size: 27px;
+
+    }
+
+
+    .empty-title {
+
+        font-weight: 700;
+
+        color: #374151;
+
+        font-size: 16px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .empty-description {
+
+        color: #9ca3af;
+
+        font-size: 13px;
+
+    }
+
+
+    /* =========================================
+       RESPONSIVO
+    ========================================= */
+
+    @media (max-width: 768px) {
+
+        .finance-page-title {
+
+            font-size: 23px;
+
+        }
+
+
+        .finance-table {
+
+            min-width: 750px;
+
+        }
+
+    }
+
+</style>
+
+
+<!-- =========================================
+     CABEÇALHO
+========================================= -->
+
+<div class="finance-page-header">
+
+
+    <div>
+
+        <h1 class="finance-page-title">
+
+            Financeiro
+
+        </h1>
+
+
+        <div class="finance-page-description">
+
+            Acompanhe as entradas e os valores pendentes dos seus eventos.
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================
+     CARDS
+========================================= -->
+
+<div class="row g-4 mb-4">
+
+
+    <!-- TOTAL DE ENTRADAS -->
+
+    <div class="col-md-6">
+
+
+        <div class="finance-card finance-card-success">
+
+
+            <div class="finance-card-icon">
+
+                <i class="bi bi-arrow-down-circle-fill"></i>
+
+            </div>
+
+
+            <div class="finance-card-label">
+
+                Total de entradas
+
+            </div>
+
+
+            <div class="finance-card-value">
+
+                R$
+                {{ "%.2f"|format(total_entradas) }}
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- VALORES PENDENTES -->
+
+    <div class="col-md-6">
+
+
+        <div class="finance-card finance-card-warning">
+
+
+            <div class="finance-card-icon">
+
+                <i class="bi bi-clock-fill"></i>
+
+            </div>
+
+
+            <div class="finance-card-label">
+
+                Valores pendentes
+
+            </div>
+
+
+            <div class="finance-card-value">
+
+                R$
+                {{ "%.2f"|format(total_pendente) }}
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================
+     LANÇAMENTOS
+========================================= -->
+
+<div class="finance-container">
+
+
+    <!-- TOOLBAR -->
+
+    <div class="finance-toolbar">
+
+
+        <h4 class="finance-toolbar-title">
+
+
+            <span class="finance-toolbar-icon">
+
+                <i class="bi bi-wallet2"></i>
+
+            </span>
+
+
+            Lançamentos financeiros
+
+
+        </h4>
+
+
+        <span class="finance-count">
+
+            {{ lancamentos|length }}
+
+            lançamento{% if lancamentos|length != 1 %}s{% endif %}
+
+        </span>
+
+
+    </div>
+
+
+    <!-- =====================================
+         TABELA
+    ====================================== -->
+
+    {% if lancamentos %}
+
+
+        <div class="table-responsive">
+
+
+            <table class="table finance-table">
+
+
+                <thead>
+
+
+                    <tr>
+
+                        <th>
+
+                            Data
+
+                        </th>
+
+                        <th>
+
+                            Descrição
+
+                        </th>
+
+                        <th>
+
+                            Tipo
+
+                        </th>
+
+                        <th>
+
+                            Valor
+
+                        </th>
+
+                        <th>
+
+                            Status
+
+                        </th>
+
+                    </tr>
+
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for item in lancamentos %}
+
+
+                    <tr>
+
+
+                        <!-- DATA -->
+
+                        <td>
+
+
+                            <div class="date-cell">
+
+
+                                <i class="bi bi-calendar3 date-icon"></i>
+
+
+                                {{ item.data.strftime("%d/%m/%Y") }}
+
+
+                            </div>
+
+
+                        </td>
+
+
+                        <!-- DESCRIÇÃO -->
+
+                        <td>
+
+
+                            <div class="description-cell">
+
+                                {{ item.descricao }}
+
+                            </div>
+
+
+                        </td>
+
+
+                        <!-- TIPO -->
+
+                        <td>
+
+
+                            {% if item.tipo == "Entrada" %}
+
+
+                                <span class="finance-badge badge-entry">
+
+
+                                    <i class="bi bi-arrow-down"></i>
+
+
+                                    {{ item.tipo }}
+
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span class="finance-badge badge-expense">
+
+
+                                    <i class="bi bi-arrow-up"></i>
+
+
+                                    {{ item.tipo }}
+
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <!-- VALOR -->
+
+                        <td>
+
+
+                            {% if item.tipo == "Entrada" %}
+
+
+                                <span class="entry-value">
+
+
+                                    + R$
+                                    {{ "%.2f"|format(item.valor) }}
+
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span class="expense-value">
+
+
+                                    - R$
+                                    {{ "%.2f"|format(item.valor) }}
+
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+
+                            {% if item.status == "Pago" %}
+
+
+                                <span class="finance-badge status-paid">
+
+
+                                    <i class="bi bi-check-circle-fill"></i>
+
+
+                                    {{ item.status }}
+
+
+                                </span>
+
+
+                            {% elif item.status == "Pendente" %}
+
+
+                                <span class="finance-badge status-pending">
+
+
+                                    <i class="bi bi-clock-fill"></i>
+
+
+                                    {{ item.status }}
+
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span class="finance-badge status-other">
+
+
+                                    <i class="bi bi-dash-circle-fill"></i>
+
+
+                                    {{ item.status }}
+
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- ESTADO VAZIO -->
+
+        <div class="empty-finance">
+
+
+            <div class="empty-icon">
+
+                <i class="bi bi-wallet2"></i>
+
+            </div>
+
+
+            <div class="empty-title">
+
+                Nenhum lançamento financeiro
+
+            </div>
+
+
+            <div class="empty-description">
+
+                Os lançamentos dos seus eventos aparecerão aqui.
+
+            </div>
+
+
+        </div>
+
+
+    {% endif %}
+
+
+</div>
+
+
+{% endblock %}
+```

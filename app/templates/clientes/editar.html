@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+
+{% block conteudo %}
+
+<div class="container mt-4">
+
+<h1>
+Editar Cliente
+</h1>
+
+
+<form method="POST">
+
+
+<input 
+class="form-control mb-3"
+name="nome"
+value="{{ cliente.nome }}"
+>
+
+
+<input 
+class="form-control mb-3"
+name="telefone"
+value="{{ cliente.telefone }}"
+>
+
+
+<input 
+class="form-control mb-3"
+name="email"
+value="{{ cliente.email }}"
+>
+
+
+<input 
+class="form-control mb-3"
+name="endereco"
+value="{{ cliente.endereco }}"
+>
+
+
+
+<button class="btn btn-success">
+
+Salvar
+
+</button>
+
+
+</form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,1154 @@
+```html
+{% extends "base.html" %}
+
+{% block titulo %}
+Dashboard
+{% endblock %}
+
+
+{% block conteudo %}
+
+<style>
+
+    /* =========================================
+       CABEÇALHO
+    ========================================= */
+
+    .dashboard-header {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin-bottom: 25px;
+
+    }
+
+
+    .dashboard-title {
+
+        font-size: 27px;
+
+        font-weight: 700;
+
+        color: #111827;
+
+        margin: 0;
+
+    }
+
+
+    .dashboard-subtitle {
+
+        color: #6b7280;
+
+        font-size: 13px;
+
+        margin-top: 5px;
+
+    }
+
+
+    .dashboard-date {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        background: #ffffff;
+
+        border: 1px solid #e5e7eb;
+
+        padding: 9px 13px;
+
+        border-radius: 9px;
+
+        color: #6b7280;
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+    }
+
+
+    /* =========================================
+       CARDS
+    ========================================= */
+
+    .dashboard-card {
+
+        background: #ffffff;
+
+        border: 1px solid #e5e7eb;
+
+        border-radius: 16px;
+
+        padding: 20px;
+
+        min-height: 145px;
+
+        box-shadow:
+            0 4px 18px
+            rgba(15,23,42,.05);
+
+        transition:
+            transform .2s ease,
+            box-shadow .2s ease;
+
+    }
+
+
+    .dashboard-card:hover {
+
+        transform:
+            translateY(-2px);
+
+        box-shadow:
+            0 8px 25px
+            rgba(15,23,42,.08);
+
+    }
+
+
+    .dashboard-card-icon {
+
+        width: 42px;
+
+        height: 42px;
+
+        border-radius: 11px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 18px;
+
+        margin-bottom: 14px;
+
+    }
+
+
+    .icon-events {
+
+        background: #dbeafe;
+
+        color: #2563eb;
+
+    }
+
+
+    .icon-clients {
+
+        background: #e0f2fe;
+
+        color: #0369a1;
+
+    }
+
+
+    .icon-characters {
+
+        background: #f3e8ff;
+
+        color: #7e22ce;
+
+    }
+
+
+    .icon-money {
+
+        background: #dcfce7;
+
+        color: #15803d;
+
+    }
+
+
+    .dashboard-card-label {
+
+        color: #6b7280;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        text-transform: uppercase;
+
+        letter-spacing: .5px;
+
+        margin-bottom: 4px;
+
+    }
+
+
+    .dashboard-card-value {
+
+        font-size: 27px;
+
+        font-weight: 750;
+
+        color: #111827;
+
+    }
+
+
+    /* =========================================
+       SEÇÕES
+    ========================================= */
+
+    .dashboard-section {
+
+        background: #ffffff;
+
+        border: 1px solid #e5e7eb;
+
+        border-radius: 16px;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 4px 18px
+            rgba(15,23,42,.05);
+
+    }
+
+
+    .section-header {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        padding:
+            18px 22px;
+
+        border-bottom:
+            1px solid #e5e7eb;
+
+    }
+
+
+    .section-title {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        margin: 0;
+
+        color: #111827;
+
+        font-size: 16px;
+
+        font-weight: 700;
+
+    }
+
+
+    .section-icon {
+
+        width: 34px;
+
+        height: 34px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 9px;
+
+        background: #dbeafe;
+
+        color: #2563eb;
+
+    }
+
+
+    .section-link {
+
+        color: #2563eb;
+
+        text-decoration: none;
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+    }
+
+
+    .section-link:hover {
+
+        text-decoration: underline;
+
+    }
+
+
+    /* =========================================
+       TABELA
+    ========================================= */
+
+    .dashboard-table {
+
+        margin: 0;
+
+    }
+
+
+    .dashboard-table thead th {
+
+        background: #fafafa;
+
+        border-bottom:
+            1px solid #e5e7eb;
+
+        color: #6b7280;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        text-transform: uppercase;
+
+        letter-spacing: .5px;
+
+        padding:
+            13px 18px;
+
+        white-space: nowrap;
+
+    }
+
+
+    .dashboard-table tbody td {
+
+        padding:
+            15px 18px;
+
+        vertical-align: middle;
+
+        border-bottom:
+            1px solid #f0f0f0;
+
+        font-size: 13px;
+
+        color: #374151;
+
+    }
+
+
+    .dashboard-table tbody tr:last-child td {
+
+        border-bottom: none;
+
+    }
+
+
+    .dashboard-table tbody tr:hover {
+
+        background: #fafafa;
+
+    }
+
+
+    /* =========================================
+       CLIENTE
+    ========================================= */
+
+    .dashboard-client {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 9px;
+
+    }
+
+
+    .dashboard-avatar {
+
+        width: 34px;
+
+        height: 34px;
+
+        border-radius: 9px;
+
+        background: #e0f2fe;
+
+        color: #0369a1;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 12px;
+
+        font-weight: 700;
+
+    }
+
+
+    .dashboard-client-name {
+
+        font-weight: 650;
+
+        color: #111827;
+
+    }
+
+
+    /* =========================================
+       PERSONAGEM
+    ========================================= */
+
+    .dashboard-character {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 7px;
+
+    }
+
+
+    .dashboard-character i {
+
+        color: #7e22ce;
+
+    }
+
+
+    /* =========================================
+       DATA / HORÁRIO
+    ========================================= */
+
+    .event-date {
+
+        font-weight: 600;
+
+        color: #374151;
+
+    }
+
+
+    .event-time {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        color: #6b7280;
+
+    }
+
+
+    .event-time i {
+
+        color: #9ca3af;
+
+    }
+
+
+    /* =========================================
+       VALOR
+    ========================================= */
+
+    .event-value {
+
+        color: #15803d;
+
+        font-weight: 700;
+
+        white-space: nowrap;
+
+    }
+
+
+    /* =========================================
+       STATUS
+    ========================================= */
+
+    .status-badge {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        padding:
+            6px 10px;
+
+        border-radius: 7px;
+
+        font-size: 10px;
+
+        font-weight: 700;
+
+        white-space: nowrap;
+
+    }
+
+
+    .status-success {
+
+        background: #dcfce7;
+
+        color: #166534;
+
+    }
+
+
+    .status-warning {
+
+        background: #fef3c7;
+
+        color: #92400e;
+
+    }
+
+
+    .status-info {
+
+        background: #dbeafe;
+
+        color: #1d4ed8;
+
+    }
+
+
+    .status-default {
+
+        background: #f3f4f6;
+
+        color: #4b5563;
+
+    }
+
+
+    /* =========================================
+       ESTADO VAZIO
+    ========================================= */
+
+    .dashboard-empty {
+
+        text-align: center;
+
+        padding:
+            60px 20px;
+
+    }
+
+
+    .dashboard-empty-icon {
+
+        width: 62px;
+
+        height: 62px;
+
+        margin:
+            0 auto 15px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 16px;
+
+        background: #f3f4f6;
+
+        color: #9ca3af;
+
+        font-size: 25px;
+
+    }
+
+
+    .dashboard-empty-title {
+
+        color: #374151;
+
+        font-size: 15px;
+
+        font-weight: 700;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .dashboard-empty-text {
+
+        color: #9ca3af;
+
+        font-size: 12px;
+
+    }
+
+
+    /* =========================================
+       RESPONSIVO
+    ========================================= */
+
+    @media (max-width: 768px) {
+
+        .dashboard-header {
+
+            align-items: flex-start;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+        }
+
+
+        .dashboard-title {
+
+            font-size: 23px;
+
+        }
+
+
+        .dashboard-table {
+
+            min-width: 800px;
+
+        }
+
+    }
+
+</style>
+
+
+<!-- =========================================
+     CABEÇALHO
+========================================= -->
+
+<div class="dashboard-header">
+
+
+    <div>
+
+        <h1 class="dashboard-title">
+
+            Dashboard
+
+        </h1>
+
+
+        <div class="dashboard-subtitle">
+
+            Visão geral da operação da LedPartner.
+
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-date">
+
+        <i class="bi bi-calendar3"></i>
+
+        {{ now.strftime("%d/%m/%Y") if now is defined else "" }}
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================
+     CARDS
+========================================= -->
+
+<div class="row g-4 mb-4">
+
+
+    <!-- EVENTOS -->
+
+    <div class="col-xl-3 col-md-6">
+
+
+        <div class="dashboard-card">
+
+
+            <div class="dashboard-card-icon icon-events">
+
+                <i class="bi bi-calendar-event-fill"></i>
+
+            </div>
+
+
+            <div class="dashboard-card-label">
+
+                Eventos
+
+            </div>
+
+
+            <div class="dashboard-card-value">
+
+                {{ total_eventos }}
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- CLIENTES -->
+
+    <div class="col-xl-3 col-md-6">
+
+
+        <div class="dashboard-card">
+
+
+            <div class="dashboard-card-icon icon-clients">
+
+                <i class="bi bi-people-fill"></i>
+
+            </div>
+
+
+            <div class="dashboard-card-label">
+
+                Clientes
+
+            </div>
+
+
+            <div class="dashboard-card-value">
+
+                {{ total_clientes }}
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- PERSONAGENS -->
+
+    <div class="col-xl-3 col-md-6">
+
+
+        <div class="dashboard-card">
+
+
+            <div class="dashboard-card-icon icon-characters">
+
+                <i class="bi bi-emoji-smile-fill"></i>
+
+            </div>
+
+
+            <div class="dashboard-card-label">
+
+                Personagens
+
+            </div>
+
+
+            <div class="dashboard-card-value">
+
+                {{ total_personagens }}
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- FATURAMENTO -->
+
+    <div class="col-xl-3 col-md-6">
+
+
+        <div class="dashboard-card">
+
+
+            <div class="dashboard-card-icon icon-money">
+
+                <i class="bi bi-cash-stack"></i>
+
+            </div>
+
+
+            <div class="dashboard-card-label">
+
+                Faturamento
+
+            </div>
+
+
+            <div class="dashboard-card-value">
+
+                R$
+                {{ "%.2f"|format(faturamento) }}
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================
+     EVENTOS
+========================================= -->
+
+<div class="dashboard-section">
+
+
+    <div class="section-header">
+
+
+        <h4 class="section-title">
+
+
+            <span class="section-icon">
+
+                <i class="bi bi-calendar-event-fill"></i>
+
+            </span>
+
+
+            Eventos cadastrados
+
+
+        </h4>
+
+
+        <a
+            href="{{ url_for('eventos.listar') }}"
+            class="section-link"
+        >
+
+            Ver todos
+
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+
+    </div>
+
+
+    {% if eventos %}
+
+
+        <div class="table-responsive">
+
+
+            <table class="table dashboard-table">
+
+
+                <thead>
+
+
+                    <tr>
+
+                        <th>
+
+                            Cliente
+
+                        </th>
+
+                        <th>
+
+                            Personagem
+
+                        </th>
+
+                        <th>
+
+                            Data
+
+                        </th>
+
+                        <th>
+
+                            Horário
+
+                        </th>
+
+                        <th>
+
+                            Valor
+
+                        </th>
+
+                        <th>
+
+                            Status
+
+                        </th>
+
+                    </tr>
+
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for evento in eventos %}
+
+
+                    <tr>
+
+
+                        <!-- CLIENTE -->
+
+                        <td>
+
+
+                            <div class="dashboard-client">
+
+
+                                <div class="dashboard-avatar">
+
+                                    {{ evento.cliente.nome[0]|upper }}
+
+                                </div>
+
+
+                                <div class="dashboard-client-name">
+
+                                    {{ evento.cliente.nome }}
+
+                                </div>
+
+
+                            </div>
+
+
+                        </td>
+
+
+                        <!-- PERSONAGEM -->
+
+                        <td>
+
+
+                            <div class="dashboard-character">
+
+                                <i class="bi bi-emoji-smile-fill"></i>
+
+                                {{ evento.personagem.nome }}
+
+                            </div>
+
+
+                        </td>
+
+
+                        <!-- DATA -->
+
+                        <td>
+
+
+                            <span class="event-date">
+
+                                {{ evento.data.strftime("%d/%m/%Y") }}
+
+                            </span>
+
+
+                        </td>
+
+
+                        <!-- HORÁRIO -->
+
+                        <td>
+
+
+                            <span class="event-time">
+
+                                <i class="bi bi-clock"></i>
+
+                                {{ evento.horario.strftime("%H:%M") }}
+
+                            </span>
+
+
+                        </td>
+
+
+                        <!-- VALOR -->
+
+                        <td>
+
+
+                            <span class="event-value">
+
+                                R$
+                                {{ "%.2f"|format(evento.valor) }}
+
+                            </span>
+
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+
+                            {% if evento.status == "Pago" %}
+
+
+                                <span class="status-badge status-success">
+
+                                    <i class="bi bi-check-circle-fill"></i>
+
+                                    {{ evento.status }}
+
+                                </span>
+
+
+                            {% elif evento.status == "Concluído" or evento.status == "Finalizado" %}
+
+
+                                <span class="status-badge status-success">
+
+                                    <i class="bi bi-check-circle-fill"></i>
+
+                                    {{ evento.status }}
+
+                                </span>
+
+
+                            {% elif evento.status == "Confirmado" %}
+
+
+                                <span class="status-badge status-info">
+
+                                    <i class="bi bi-calendar-check-fill"></i>
+
+                                    {{ evento.status }}
+
+                                </span>
+
+
+                            {% elif evento.status == "Pendente" %}
+
+
+                                <span class="status-badge status-warning">
+
+                                    <i class="bi bi-clock-fill"></i>
+
+                                    {{ evento.status }}
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span class="status-badge status-default">
+
+                                    {{ evento.status }}
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <div class="dashboard-empty">
+
+
+            <div class="dashboard-empty-icon">
+
+                <i class="bi bi-calendar-x"></i>
+
+            </div>
+
+
+            <div class="dashboard-empty-title">
+
+                Nenhum evento cadastrado
+
+            </div>
+
+
+            <div class="dashboard-empty-text">
+
+                Os eventos cadastrados aparecerão aqui.
+
+            </div>
+
+
+        </div>
+
+
+    {% endif %}
+
+
+</div>
+
+
+{% endblock %}
+```

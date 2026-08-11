@@ -1,0 +1,941 @@
+```html
+{% extends "base.html" %}
+
+{% block titulo %}
+Clientes
+{% endblock %}
+
+
+{% block conteudo %}
+
+<style>
+
+    /* =========================================
+       CABEÇALHO
+    ========================================= */
+
+    .clients-page-header {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin-bottom: 25px;
+
+    }
+
+
+    .clients-page-title {
+
+        font-size: 27px;
+
+        font-weight: 700;
+
+        color: #111827;
+
+        margin: 0;
+
+    }
+
+
+    .clients-page-description {
+
+        color: #6b7280;
+
+        font-size: 13px;
+
+        margin-top: 5px;
+
+    }
+
+
+    .new-client-btn {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        padding:
+            10px 16px;
+
+        border-radius: 9px;
+
+        font-weight: 600;
+
+    }
+
+
+    /* =========================================
+       CARD PRINCIPAL
+    ========================================= */
+
+    .clients-container {
+
+        background: #ffffff;
+
+        border:
+            1px solid #e5e7eb;
+
+        border-radius: 16px;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 4px 18px
+            rgba(15,23,42,.05);
+
+    }
+
+
+    /* =========================================
+       TOOLBAR
+    ========================================= */
+
+    .clients-toolbar {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        padding:
+            18px 22px;
+
+        border-bottom:
+            1px solid #e5e7eb;
+
+    }
+
+
+    .clients-count {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 9px;
+
+        color: #374151;
+
+        font-size: 13px;
+
+        font-weight: 600;
+
+    }
+
+
+    .clients-count-icon {
+
+        width: 34px;
+
+        height: 34px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 9px;
+
+        background: #e0f2fe;
+
+        color: #0369a1;
+
+    }
+
+
+    /* =========================================
+       TABELA
+    ========================================= */
+
+    .clients-table {
+
+        margin: 0;
+
+    }
+
+
+    .clients-table thead th {
+
+        background: #fafafa;
+
+        border-bottom:
+            1px solid #e5e7eb;
+
+        color: #6b7280;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        text-transform: uppercase;
+
+        letter-spacing: .5px;
+
+        padding:
+            14px 18px;
+
+        white-space: nowrap;
+
+    }
+
+
+    .clients-table tbody td {
+
+        padding:
+            15px 18px;
+
+        vertical-align: middle;
+
+        border-bottom:
+            1px solid #f0f0f0;
+
+        font-size: 13px;
+
+        color: #374151;
+
+    }
+
+
+    .clients-table tbody tr:last-child td {
+
+        border-bottom: none;
+
+    }
+
+
+    .clients-table tbody tr {
+
+        transition:
+            background .15s ease;
+
+    }
+
+
+    .clients-table tbody tr:hover {
+
+        background: #fafafa;
+
+    }
+
+
+    /* =========================================
+       CLIENTE
+    ========================================= */
+
+    .client-cell {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 11px;
+
+        min-width: 180px;
+
+    }
+
+
+    .client-avatar {
+
+        width: 38px;
+
+        height: 38px;
+
+        flex-shrink: 0;
+
+        border-radius: 10px;
+
+        background: #e0f2fe;
+
+        color: #0369a1;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 14px;
+
+        font-weight: 700;
+
+    }
+
+
+    .client-name {
+
+        color: #111827;
+
+        font-weight: 650;
+
+    }
+
+
+    .client-id {
+
+        color: #9ca3af;
+
+        font-size: 11px;
+
+        margin-top: 2px;
+
+    }
+
+
+    /* =========================================
+       TELEFONE
+    ========================================= */
+
+    .contact-cell {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 7px;
+
+        white-space: nowrap;
+
+    }
+
+
+    .contact-cell i {
+
+        color: #9ca3af;
+
+    }
+
+
+    /* =========================================
+       EMAIL
+    ========================================= */
+
+    .email-cell {
+
+        color: #4b5563;
+
+        white-space: nowrap;
+
+    }
+
+
+    .email-cell i {
+
+        color: #9ca3af;
+
+        margin-right: 5px;
+
+    }
+
+
+    /* =========================================
+       ENDEREÇO
+    ========================================= */
+
+    .address-cell {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 7px;
+
+        color: #6b7280;
+
+        max-width: 250px;
+
+    }
+
+
+    .address-cell i {
+
+        color: #9ca3af;
+
+        flex-shrink: 0;
+
+    }
+
+
+    .address-text {
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+
+        white-space: nowrap;
+
+    }
+
+
+    /* =========================================
+       AÇÕES
+    ========================================= */
+
+    .actions-cell {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        white-space: nowrap;
+
+    }
+
+
+    .action-btn {
+
+        width: 34px;
+
+        height: 34px;
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 8px;
+
+        border: 1px solid;
+
+        transition:
+            transform .15s ease,
+            background .15s ease;
+
+    }
+
+
+    .action-btn:hover {
+
+        transform: translateY(-1px);
+
+    }
+
+
+    .edit-btn {
+
+        background: #fff7d6;
+
+        border-color: #fde68a;
+
+        color: #a16207;
+
+    }
+
+
+    .edit-btn:hover {
+
+        background: #fef3c7;
+
+        color: #92400e;
+
+    }
+
+
+    .delete-btn {
+
+        background: #fef2f2;
+
+        border-color: #fecaca;
+
+        color: #dc2626;
+
+    }
+
+
+    .delete-btn:hover {
+
+        background: #fee2e2;
+
+        color: #b91c1c;
+
+    }
+
+
+    /* =========================================
+       ESTADO VAZIO
+    ========================================= */
+
+    .empty-clients {
+
+        text-align: center;
+
+        padding:
+            65px 20px;
+
+    }
+
+
+    .empty-icon {
+
+        width: 65px;
+
+        height: 65px;
+
+        margin:
+            0 auto 16px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 17px;
+
+        background: #f3f4f6;
+
+        color: #9ca3af;
+
+        font-size: 27px;
+
+    }
+
+
+    .empty-title {
+
+        font-weight: 700;
+
+        color: #374151;
+
+        font-size: 16px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .empty-description {
+
+        color: #9ca3af;
+
+        font-size: 13px;
+
+        margin-bottom: 18px;
+
+    }
+
+
+    /* =========================================
+       RESPONSIVO
+    ========================================= */
+
+    @media (max-width: 768px) {
+
+        .clients-page-header {
+
+            align-items: flex-start;
+
+            gap: 15px;
+
+            flex-direction: column;
+
+        }
+
+
+        .clients-page-title {
+
+            font-size: 23px;
+
+        }
+
+
+        .clients-toolbar {
+
+            align-items: flex-start;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+        }
+
+
+        .clients-table {
+
+            min-width: 900px;
+
+        }
+
+    }
+
+</style>
+
+
+<!-- =========================================
+     CABEÇALHO
+========================================= -->
+
+<div class="clients-page-header">
+
+
+    <div>
+
+        <h1 class="clients-page-title">
+
+            Clientes
+
+        </h1>
+
+
+        <div class="clients-page-description">
+
+            Gerencie os clientes e suas informações de contato.
+
+        </div>
+
+    </div>
+
+
+    <a
+        href="{{ url_for('clientes.novo') }}"
+        class="btn btn-primary new-client-btn"
+    >
+
+        <i class="bi bi-person-plus-fill"></i>
+
+        Novo cliente
+
+    </a>
+
+
+</div>
+
+
+<!-- =========================================
+     CONTAINER
+========================================= -->
+
+<div class="clients-container">
+
+
+    <!-- TOOLBAR -->
+
+    <div class="clients-toolbar">
+
+
+        <div class="clients-count">
+
+
+            <div class="clients-count-icon">
+
+                <i class="bi bi-people-fill"></i>
+
+            </div>
+
+
+            <span>
+
+                {{ clientes|length }}
+
+                {% if clientes|length == 1 %}
+
+                    cliente cadastrado
+
+                {% else %}
+
+                    clientes cadastrados
+
+                {% endif %}
+
+            </span>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================
+         CLIENTES
+    ====================================== -->
+
+    {% if clientes %}
+
+
+        <div class="table-responsive">
+
+
+            <table class="table clients-table">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+
+                            Cliente
+
+                        </th>
+
+                        <th>
+
+                            Telefone
+
+                        </th>
+
+                        <th>
+
+                            E-mail
+
+                        </th>
+
+                        <th>
+
+                            Endereço
+
+                        </th>
+
+                        <th>
+
+                            Ações
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for cliente in clientes %}
+
+
+                    <tr>
+
+
+                        <!-- CLIENTE -->
+
+                        <td>
+
+
+                            <div class="client-cell">
+
+
+                                <div class="client-avatar">
+
+                                    {{ cliente.nome[0]|upper }}
+
+                                </div>
+
+
+                                <div>
+
+
+                                    <div class="client-name">
+
+                                        {{ cliente.nome }}
+
+                                    </div>
+
+
+                                    <div class="client-id">
+
+                                        Cliente #{{ cliente.id }}
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                        </td>
+
+
+                        <!-- TELEFONE -->
+
+                        <td>
+
+
+                            <div class="contact-cell">
+
+
+                                <i class="bi bi-telephone-fill"></i>
+
+
+                                {{ cliente.telefone or "Não informado" }}
+
+
+                            </div>
+
+
+                        </td>
+
+
+                        <!-- EMAIL -->
+
+                        <td>
+
+
+                            <div class="email-cell">
+
+
+                                <i class="bi bi-envelope-fill"></i>
+
+
+                                {{ cliente.email or "Não informado" }}
+
+
+                            </div>
+
+
+                        </td>
+
+
+                        <!-- ENDEREÇO -->
+
+                        <td>
+
+
+                            <div class="address-cell">
+
+
+                                <i class="bi bi-geo-alt-fill"></i>
+
+
+                                <span class="address-text">
+
+                                    {{ cliente.endereco or "Não informado" }}
+
+                                </span>
+
+
+                            </div>
+
+
+                        </td>
+
+
+                        <!-- AÇÕES -->
+
+                        <td>
+
+
+                            <div class="actions-cell">
+
+
+                                <!-- EDITAR -->
+
+                                <a
+                                    href="{{ url_for('clientes.editar', id=cliente.id) }}"
+                                    class="action-btn edit-btn"
+                                    title="Editar cliente"
+                                >
+
+                                    <i class="bi bi-pencil-fill"></i>
+
+                                </a>
+
+
+                                <!-- EXCLUIR -->
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('clientes.excluir', id=cliente.id) }}"
+                                    style="display:inline;"
+                                >
+
+
+                                    <button
+                                        type="submit"
+                                        class="action-btn delete-btn"
+                                        title="Excluir cliente"
+                                        onclick="return confirm('Deseja excluir este cliente?')"
+                                    >
+
+                                        <i class="bi bi-trash3-fill"></i>
+
+                                    </button>
+
+
+                                </form>
+
+
+                            </div>
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- ESTADO VAZIO -->
+
+        <div class="empty-clients">
+
+
+            <div class="empty-icon">
+
+                <i class="bi bi-people"></i>
+
+            </div>
+
+
+            <div class="empty-title">
+
+                Nenhum cliente cadastrado
+
+            </div>
+
+
+            <div class="empty-description">
+
+                Cadastre seu primeiro cliente para começar.
+
+            </div>
+
+
+            <a
+                href="{{ url_for('clientes.novo') }}"
+                class="btn btn-primary"
+            >
+
+                <i class="bi bi-person-plus-fill"></i>
+
+                Cadastrar cliente
+
+            </a>
+
+
+        </div>
+
+
+    {% endif %}
+
+
+</div>
+
+
+{% endblock %}
+```

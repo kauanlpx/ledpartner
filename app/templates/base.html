@@ -1,0 +1,1009 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>LedPartner ERP</title>
+
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =========================================
+           CONFIGURAÇÕES GERAIS
+        ========================================= */
+
+        :root {
+
+            --primary: #f5b800;
+
+            --primary-dark: #d99f00;
+
+            --sidebar: #111827;
+
+            --sidebar-hover: #1f2937;
+
+            --background: #f4f6f9;
+
+            --text: #1f2937;
+
+            --muted: #6b7280;
+
+            --border: #e5e7eb;
+
+            --white: #ffffff;
+
+        }
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            background: var(--background);
+
+            color: var(--text);
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+        }
+
+
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+
+            top: 0;
+
+            width: 260px;
+
+            height: 100vh;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #111827 0%,
+                    #0f172a 100%
+                );
+
+            padding: 25px 16px;
+
+            z-index: 1000;
+
+            border-right:
+                1px solid rgba(255,255,255,.05);
+
+        }
+
+
+        /* LOGO */
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding:
+                5px 12px 30px 12px;
+
+        }
+
+
+        .logo-icon {
+
+            width: 44px;
+
+            height: 44px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: var(--primary);
+
+            color: #111827;
+
+            font-size: 22px;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 5px 15px
+                rgba(245,184,0,.25);
+
+        }
+
+
+        .logo-text {
+
+            color: white;
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            letter-spacing: -.5px;
+
+        }
+
+
+        .logo-subtitle {
+
+            display: block;
+
+            color: #9ca3af;
+
+            font-size: 11px;
+
+            font-weight: 400;
+
+            margin-top: 2px;
+
+        }
+
+
+        /* =========================================
+           MENU
+        ========================================= */
+
+        .menu-title {
+
+            color: #6b7280;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            padding:
+                0 14px 10px;
+
+        }
+
+
+        .sidebar a {
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding:
+                12px 14px;
+
+            margin-bottom: 5px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            transition:
+                background .2s ease,
+                color .2s ease,
+                transform .2s ease;
+
+        }
+
+
+        .sidebar a i {
+
+            font-size: 18px;
+
+            width: 22px;
+
+            text-align: center;
+
+        }
+
+
+        .sidebar a:hover {
+
+            background: var(--sidebar-hover);
+
+            color: white;
+
+            transform: translateX(3px);
+
+        }
+
+
+        .sidebar a.active {
+
+            background: var(--primary);
+
+            color: #111827;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 5px 15px
+                rgba(245,184,0,.18);
+
+        }
+
+
+        .sidebar a.active:hover {
+
+            background: var(--primary-dark);
+
+            color: #111827;
+
+        }
+
+
+        /* =========================================
+           DIVISOR
+        ========================================= */
+
+        .sidebar-divider {
+
+            border: 0;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,.08);
+
+            margin:
+                25px 10px;
+
+        }
+
+
+        /* =========================================
+           SAIR
+        ========================================= */
+
+        .logout {
+
+            color: #fca5a5 !important;
+
+        }
+
+
+        .logout:hover {
+
+            background: rgba(
+                239,
+                68,
+                68,
+                .12
+            ) !important;
+
+            color: #fecaca !important;
+
+        }
+
+
+        /* =========================================
+           CONTEÚDO
+        ========================================= */
+
+        .content {
+
+            margin-left: 260px;
+
+            min-height: 100vh;
+
+            padding: 28px 32px;
+
+        }
+
+
+        /* =========================================
+           TOPBAR
+        ========================================= */
+
+        .topbar {
+
+            background: white;
+
+            min-height: 70px;
+
+            padding:
+                12px 20px;
+
+            border-radius: 16px;
+
+            border:
+                1px solid var(--border);
+
+            box-shadow:
+                0 4px 18px
+                rgba(15,23,42,.05);
+
+            margin-bottom: 28px;
+
+        }
+
+
+        .page-title {
+
+            margin: 0;
+
+            font-size: 21px;
+
+            font-weight: 700;
+
+            color: #111827;
+
+        }
+
+
+        .page-subtitle {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            margin-top: 2px;
+
+        }
+
+
+        /* =========================================
+           USUÁRIO
+        ========================================= */
+
+        .user-area {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .user-avatar {
+
+            width: 40px;
+
+            height: 40px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #fff7d6;
+
+            color: #a16207;
+
+            font-weight: 700;
+
+            font-size: 15px;
+
+        }
+
+
+        .user-info {
+
+            line-height: 1.2;
+
+        }
+
+
+        .user-greeting {
+
+            font-size: 11px;
+
+            color: var(--muted);
+
+        }
+
+
+        .user-name {
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            color: #111827;
+
+        }
+
+
+        /* =========================================
+           CARDS
+        ========================================= */
+
+        .card {
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 4px 18px
+                rgba(15,23,42,.05);
+
+            transition:
+                transform .2s ease,
+                box-shadow .2s ease;
+
+        }
+
+
+        .card:hover {
+
+            box-shadow:
+                0 8px 25px
+                rgba(15,23,42,.08);
+
+        }
+
+
+        /* =========================================
+           BOTÕES
+        ========================================= */
+
+        .btn {
+
+            border-radius: 9px;
+
+            font-weight: 600;
+
+        }
+
+
+        .btn-primary {
+
+            background: var(--primary);
+
+            border-color: var(--primary);
+
+            color: #111827;
+
+        }
+
+
+        .btn-primary:hover {
+
+            background: var(--primary-dark);
+
+            border-color: var(--primary-dark);
+
+            color: #111827;
+
+        }
+
+
+        /* =========================================
+           TABELAS
+        ========================================= */
+
+        .table {
+
+            margin-bottom: 0;
+
+        }
+
+
+        .table thead th {
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .5px;
+
+            color: #6b7280;
+
+            font-weight: 700;
+
+            border-bottom:
+                1px solid var(--border);
+
+            padding:
+                14px 12px;
+
+        }
+
+
+        .table tbody td {
+
+            padding:
+                14px 12px;
+
+            vertical-align: middle;
+
+            border-color:
+                var(--border);
+
+            font-size: 14px;
+
+        }
+
+
+        .table-hover tbody tr:hover {
+
+            background: #fafafa;
+
+        }
+
+
+        /* =========================================
+           BADGES
+        ========================================= */
+
+        .badge {
+
+            border-radius: 7px;
+
+            padding:
+                6px 9px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =========================================
+           FORMULÁRIOS
+        ========================================= */
+
+        .form-control,
+        .form-select {
+
+            border-radius: 9px;
+
+            border:
+                1px solid #dfe3e8;
+
+            padding:
+                10px 12px;
+
+        }
+
+
+        .form-control:focus,
+        .form-select:focus {
+
+            border-color:
+                var(--primary);
+
+            box-shadow:
+                0 0 0 .2rem
+                rgba(245,184,0,.15);
+
+        }
+
+
+        .form-label {
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            color: #374151;
+
+        }
+
+
+        /* =========================================
+           ALERTAS
+        ========================================= */
+
+        .alert {
+
+            border-radius: 12px;
+
+            border: none;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        /* =========================================
+           RESPONSIVIDADE
+        ========================================= */
+
+        @media (max-width: 991px) {
+
+            .sidebar {
+
+                width: 80px;
+
+                padding:
+                    20px 10px;
+
+            }
+
+
+            .logo {
+
+                justify-content: center;
+
+                padding-bottom: 25px;
+
+            }
+
+
+            .logo-text,
+            .logo-subtitle,
+            .menu-title {
+
+                display: none;
+
+            }
+
+
+            .sidebar a {
+
+                justify-content: center;
+
+                padding: 13px;
+
+            }
+
+
+            .sidebar a span {
+
+                display: none;
+
+            }
+
+
+            .sidebar a i {
+
+                margin: 0;
+
+            }
+
+
+            .content {
+
+                margin-left: 80px;
+
+                padding:
+                    20px;
+
+            }
+
+        }
+
+
+        @media (max-width: 576px) {
+
+            .content {
+
+                padding: 15px;
+
+            }
+
+
+            .topbar {
+
+                padding:
+                    12px 15px;
+
+            }
+
+
+            .user-info {
+
+                display: none;
+
+            }
+
+
+            .page-title {
+
+                font-size: 18px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <div class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <div class="logo-icon">
+
+                <i class="bi bi-robot"></i>
+
+            </div>
+
+
+            <div class="logo-text">
+
+                LedPartner
+
+                <span class="logo-subtitle">
+
+                    Gestão de eventos
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU -->
+
+        <div class="menu-title">
+
+            Menu principal
+
+        </div>
+
+
+        <a
+            href="{{ url_for('dashboard.index') }}"
+            class="{% if request.endpoint == 'dashboard.index' %}active{% endif %}"
+        >
+
+            <i class="bi bi-grid-1x2-fill"></i>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <a
+            href="{{ url_for('clientes.listar') }}"
+            class="{% if request.endpoint == 'clientes.listar' %}active{% endif %}"
+        >
+
+            <i class="bi bi-people-fill"></i>
+
+            <span>Clientes</span>
+
+        </a>
+
+
+        <a
+            href="{{ url_for('personagens.listar') }}"
+            class="{% if request.endpoint == 'personagens.listar' %}active{% endif %}"
+        >
+
+            <i class="bi bi-emoji-smile-fill"></i>
+
+            <span>Personagens</span>
+
+        </a>
+
+
+        <a
+            href="{{ url_for('eventos.listar') }}"
+            class="{% if request.endpoint == 'eventos.listar' %}active{% endif %}"
+        >
+
+            <i class="bi bi-calendar-event-fill"></i>
+
+            <span>Eventos</span>
+
+        </a>
+
+
+        <a
+            href="{{ url_for('financeiro.listar') }}"
+            class="{% if request.endpoint == 'financeiro.listar' %}active{% endif %}"
+        >
+
+            <i class="bi bi-wallet2"></i>
+
+            <span>Financeiro</span>
+
+        </a>
+
+
+        <hr class="sidebar-divider">
+
+
+        <!-- SAIR -->
+
+        <a
+            href="{{ url_for('auth.logout') }}"
+            class="logout"
+        >
+
+            <i class="bi bi-box-arrow-left"></i>
+
+            <span>Sair da conta</span>
+
+        </a>
+
+
+    </div>
+
+
+    <!-- =========================================
+         CONTEÚDO PRINCIPAL
+    ========================================== -->
+
+    <div class="content">
+
+
+        <!-- TOPBAR -->
+
+        <div
+            class="topbar d-flex justify-content-between align-items-center"
+        >
+
+
+            <div>
+
+                <h4 class="page-title">
+
+                    {% block titulo %}
+
+                        Dashboard
+
+                    {% endblock %}
+
+                </h4>
+
+
+                <div class="page-subtitle">
+
+                    Sistema de gestão LedPartner
+
+                </div>
+
+            </div>
+
+
+            <div class="user-area">
+
+
+                <div class="user-avatar">
+
+                    {{ current_user.nome[0]|upper }}
+
+                </div>
+
+
+                <div class="user-info">
+
+                    <div class="user-greeting">
+
+                        Olá,
+
+                    </div>
+
+                    <div class="user-name">
+
+                        {{ current_user.nome }}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =====================================
+             MENSAGENS
+        ====================================== -->
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+
+            {% if mensagens %}
+
+                {% for categoria, mensagem in mensagens %}
+
+                    <div
+                        class="alert alert-{{ categoria }} alert-dismissible fade show"
+                        role="alert"
+                    >
+
+                        {{ mensagem }}
+
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                        ></button>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- =====================================
+             CONTEÚDO DAS PÁGINAS
+        ====================================== -->
+
+        {% block conteudo %}
+
+        {% endblock %}
+
+
+    </div>
+
+
+    <!-- Bootstrap JS -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+
+</body>
+
+</html>
+```
