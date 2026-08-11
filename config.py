@@ -9,7 +9,6 @@ def _resolve_database_uri():
     db_url = os.environ.get("DATABASE_URL")
 
     if db_url:
-        # Render pode fornecer postgres:// em vez de postgresql://
         if db_url.startswith("postgres://"):
             db_url = db_url.replace(
                 "postgres://",
@@ -19,7 +18,7 @@ def _resolve_database_uri():
 
         return db_url
 
-    # Banco local usando SQLite
+    # Banco local: SQLite
     instance_dir = os.path.join(
         BASE_DIR,
         "instance"
