@@ -81,47 +81,89 @@ sistema-contrato/
 
 ├── data/
 │   ├── contracts/               # PDFs gerados salvos por YYYY/MM/
+
 │   └── database.sqlite          # Banco de dados relacional SQLite
+
 ├── docs/                        # Documentação técnica aprofundada
+
 │   ├── architecture.md          # Arquitetura detalhada do sistema
+
 │   ├── business-rules.md        # Regras de negócio e cálculos
+
 │   ├── contract-templates.md    # Referência jurídica dos modelos
+
 │   └── pdf-generation.md        # Pipeline de renderização do Puppeteer
+
 ├── public/
+
 │   └── logo.png                 # Logotipo oficial da Robo Led Partner
+
 ├── scripts/
+
 │   └── acceptance-test.ts       # Script de testes ponta a ponta
+
 ├── src/
+
 │   ├── client/                  # Frontend SPA React
+
 │   │   ├── api/                 # Cliente HTTP tipado
+
 │   │   ├── components/          # Componentes de UI reutilizáveis
+
 │   │   ├── context/             # ToastContext e notificações
+
 │   │   ├── layouts/             # Layout principal e Sidebar
+
 │   │   ├── pages/               # Dashboard, NovoContrato, Contratos, Configurações
+
 │   │   └── styles/              # CSS global e Tailwind
+
 │   ├── domain/                  # Lógica de domínio pura (sem frameworks)
+
 │   │   ├── calculations.ts      # Cálculos 40/60, horários e BRL
+
 │   │   ├── cpf.ts               # Validador oficial e formatador de CPF
+
 │   │   ├── date.ts              # Manipulação de datas em português
+
 │   │   ├── number-generator.ts  # Gerador sequencial RLP-YYYY-NNNNNN
+
 │   │   └── sanitizer.ts         # Sanitização de nomes de arquivos
+
 │   ├── pdf/
+
 │   │   └── generator.ts         # Motor de renderização Puppeteer
+
 │   ├── server/                  # Backend Express
+
 │   │   ├── controllers/         # Controladores da API REST
+
 │   │   ├── db/                  # Inicialização do SQLite e Repositórios
+
 │   │   ├── routes/              # Roteamento da API
+
 │   │   └── services/            # Serviços de orquestração de contratos
+
 │   ├── templates/               # Templates HTML/CSS dos contratos
+
 │   │   ├── common/              # Estilos A4 e conversão de Logo Base64
+
 │   │   ├── robo-led/            # Template oficial do Robô LED
+
 │   │   └── personagens/         # Template oficial de Personagens Vivos
+
 │   └── types/                   # Interfaces e tipos TypeScript globais
+
 └── tests/                       # Suíte de testes com Vitest
+   
     ├── calculations.test.ts
+   
     ├── cpf.test.ts
+   
     ├── dates-duration.test.ts
+   
     ├── pdf-generation.test.ts
+   
     └── templates.test.ts
 
 
