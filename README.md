@@ -75,7 +75,10 @@ npm test
 7. Executar Testes de Aceitação Ponta a Ponta
 npx tsx scripts/acceptance-test.ts
 📂 Estrutura de Diretórios
+
+
 sistema-contrato/
+
 ├── data/
 │   ├── contracts/               # PDFs gerados salvos por YYYY/MM/
 │   └── database.sqlite          # Banco de dados relacional SQLite
@@ -120,6 +123,8 @@ sistema-contrato/
     ├── dates-duration.test.ts
     ├── pdf-generation.test.ts
     └── templates.test.ts
+
+
 📋 Regras Comerciais & Padrões
 Formato do Número de Contrato: RLP-YYYY-NNNNNN (ex: RLP-2026-000001).
 Condição Comercial Padrão: 40% na assinatura e 60% no dia do evento.
